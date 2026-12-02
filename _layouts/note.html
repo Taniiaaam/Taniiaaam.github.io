@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · Tania Mahmood</title>
+{% if page.summary %}<meta name="description" content="{{ page.summary | escape }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<nav aria-label="Main"><div class="in">
+  <a class="me" href="{{ '/' | relative_url }}">Dr Tania Mahmood</a>
+  <ul><li><a href="{{ '/notes/' | relative_url }}">All notes</a></li><li><a href="https://www.linkedin.com/in/tania-mahmood" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+</div></nav>
+<article class="post">
+  <a class="back" href="{{ '/#notes' | relative_url }}">← Back</a>
+  <h1>{{ page.title }}</h1>
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+  <div class="prose" style="margin-top:2em">{{ content }}</div>
+</article>
+<footer><div class="in"><span>© {{ 'now' | date: "%Y" }} Dr Tania Mahmood</span><span>London</span></div></footer>
+</body>
+</html>
