@@ -1,0 +1,8 @@
+title: Dr Tania Mahmood
+description: AI product manager with an EngD in Biochemical Engineering from UCL.
+permalink: /notes/:year/:month/:title/
+markdown: kramdown
+exclude:
+  - cv-source.html
+  - HOW-TO-ADD-A-NOTE.md
+  - README.md
