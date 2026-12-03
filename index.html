@@ -150,6 +150,57 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
 .prose img{max-width:100%;height:auto}
 .prose ul,.prose ol{padding-left:1.2em}
 @media (max-width:640px){.notes a{grid-template-columns:1fr}.notes p{grid-column:1}.notes time{padding-top:0}}
+
+/* graphics */
+section{position:relative}
+section::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--hot);transition:width 1.4s cubic-bezier(.6,0,.2,1)}
+section.on::before{width:100%}
+.gfx{margin:1.8em 0 .4em;position:relative}
+.gcap{font-family:"Instrument Serif",serif;font-style:italic;color:var(--mut);font-size:16px;margin:.4em 0 0}
+#web{width:100%;max-width:640px;height:auto;display:block}
+#web .ln{stroke:#f2efe9;stroke-opacity:.18;stroke-width:1}
+#web .pl{stroke:var(--hot);stroke-width:1.4;stroke-dasharray:4 220;animation:pulse 3.6s linear infinite}
+@keyframes pulse{from{stroke-dashoffset:224}to{stroke-dashoffset:0}}
+#tl{height:190px}
+#tl svg{width:100%;height:100%;overflow:visible;display:block}
+.tip{position:absolute;display:none;max-width:260px;background:#f2efe9;color:#0c0c0e;font-size:13px;line-height:1.4;padding:8px 11px;pointer-events:none;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#tl .pt{cursor:pointer;outline:none}
+#tl .pt.act .pd,#tl .pt:focus-visible .pd{r:6;stroke-width:2}
+#tl text{font:400 12px "Inter Tight",sans-serif;fill:var(--mut)}
+#tl .yr{font-size:11px;fill:#5d5d65}
+#tl .sn{font:italic 17px "Instrument Serif",serif;fill:var(--ink)}
+.thwrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center}
+#traj{width:100%;height:auto;overflow:visible}
+#traj .path{stroke-dasharray:2600;stroke-dashoffset:2600}
+.on #traj .path{animation:drawp 4s ease-out forwards}
+@keyframes drawp{to{stroke-dashoffset:0}}
+.bar{display:block;width:150px;height:44px;margin-bottom:10px}
+.henna{display:block;width:min(420px,80%);height:auto;margin:0 auto}
+.henna path,.henna circle{fill:none;stroke:var(--hot);stroke-width:1.3;stroke-linecap:round}
+.henna .dot{fill:var(--hot);stroke:none}
+.hdiv{padding:clamp(28px,4vw,48px) 0 0;border:0}
+.hdiv::before{display:none}
+@media (prefers-reduced-motion:reduce){section::before{display:none}#web .pl{animation:none;stroke-dasharray:none;stroke-opacity:.5}#traj .path,.on #traj .path{animation:none;stroke-dashoffset:0}}
+@media (max-width:640px){.thwrap{grid-template-columns:1fr}#traj{max-width:220px}#tl{height:170px}}
+
+/* selected work */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-top:1.8em}
+.case{padding:30px 30px 30px 0;border-bottom:1px solid var(--line)}
+.case:nth-child(even){padding-left:30px;padding-right:0;border-left:1px solid var(--line)}
+.case .tag{font-size:13px;color:var(--mut);margin:0 0 .9em}
+.case .big{font-family:"Instrument Serif",serif;font-size:clamp(32px,3.3vw,46px);text-wrap:balance;line-height:1;color:var(--hot);margin:0 0 .25em;letter-spacing:-.01em}
+.case h3{font-size:clamp(26px,2.6vw,32px);margin:0 0 .6em}
+.case p{color:#cfccc6;font-size:16px;margin:0 0 .7em}
+.case p b{color:var(--ink);font-weight:500}
+.cases>.case:not(.wide):nth-child(odd):nth-last-child(2){grid-column:1/-1;padding-right:0}
+.case.wide{grid-column:1/-1;padding-right:0;padding-left:0;border-left:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.case.wide .abs{border-left:1px solid var(--line);padding-left:30px}
+.kv{margin-top:1.4em;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;color:var(--hot);white-space:nowrap}
+.kv span{color:var(--mut);font-size:14px}
+.abs blockquote{margin:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--ink)}
+@media (max-width:760px){.cases,.case.wide{grid-template-columns:1fr}.case,.case:nth-child(even){padding:26px 0;border-left:0}.case.wide .abs{border-left:0;padding-left:0;margin-top:1em}}
 </style>
 </head>
 <body>
@@ -159,6 +210,7 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
     <a class="me" href="#top">Dr Tania Mahmood</a>
     <ul>
       <li><a href="#work">What I do</a></li>
+      <li><a href="#selected">Selected work</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#notes">Notes</a></li>
@@ -206,7 +258,7 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
         <div>
           <h3>Product &amp; AI</h3>
           <ul>
-            <li>LLM-powered agents and reporting features</li>
+            <li>LLM-powered agents and workflow automation</li>
             <li>Taking products from proof of concept to market</li>
             <li>Data standards and governance at scale</li>
             <li>Roadmaps and requirements shaped with clients</li>
@@ -226,11 +278,63 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
   </div>
 </section>
 
+<section id="selected">
+  <div class="in row">
+    <div class="label"><i></i>Selected work</div>
+    <div>
+      <h2>Things I’ve <em>built</em></h2>
+      <div class="cases">
+        <article class="case">
+          <p class="tag">Moody’s Analytics · AI product</p>
+          <p class="big">4 weeks → 3 hours</p>
+          <h3>An agent that maps data for you</h3>
+          <p><b>The problem.</b> The Banking Common Data Dictionary is the shared standard behind 14 Moody’s products: 3,812 attributes across 178 categories. Contributors mapped their data to it by hand, and 50 attributes could take up to four weeks.</p>
+          <p><b>What I did.</b> Designed an internal LLM-enabled agent that does the mapping, and run weekly governance meetings so approved changes reach product teams straight away.</p>
+          <p><b>What changed.</b> Mapping 50 attributes now takes as little as 3 hours, and new attribute requests about 2. I’ve since rebuilt it as a Claude skill, now in testing ahead of roll-out, so people can use it in a tool they already have open.</p>
+        </article>
+        
+        <article class="case">
+          <p class="tag">Moody’s Analytics · Product</p>
+          <p class="big">Idea → market</p>
+          <h3>Relationship Pricing Analyzer</h3>
+          <p><b>The problem.</b> Banks need to know whether a loan or deposit deal actually earns its keep once risk is priced in.</p>
+          <p><b>What I did.</b> Owned the roadmap and requirements for a deal-level pricing and profitability model (ROA, ROE, NIM, ECL), taking it through every stage from proof of concept.</p>
+          <p><b>What changed.</b> It reached market release, and I showcased it to institutional clients at the Credit &amp; Lending Conference 2022.</p>
+        </article>
+        <article class="case wide">
+          <div>
+            <p class="tag">EngD · UCL &amp; Sanofi</p>
+            <p class="big">Predict before you formulate</p>
+            <h3>Machine learning for high-concentration viscosity</h3>
+            <p><b>The problem.</b> A quick injection under the skin is kinder to patients than an IV drip, but it means packing antibody medicines in at high concentration, where some become too viscous to use. Testing candidates for this early is expensive and laborious.</p>
+            <p><b>What I did.</b> Studied four marketed antibodies in the lab and built models of eight, then ran molecular dynamics simulations of 170–320 ns each. From the trajectories I engineered geometric features, such as how twisted or planar each molecule is, and benchmarked regression and deep learning models, including a multilayer perceptron and TabPFN, to predict viscosity at 150 mg/mL.</p>
+            <p><b>What changed.</b> One feature alone, the molecule’s “twist flag”, predicted viscosity with an R² above 0.95. The pipeline lays the groundwork for flagging problem candidates earlier. Findings presented to Sanofi scientists; paper in preparation.</p>
+          </div>
+          <div class="abs">
+            <p class="tag">From the thesis abstract</p>
+            <blockquote>“Early-stage studies to identify whether lead drug candidates are suitable for high concentration formulations are economically strenuous and laborious. Thus, predictive tools are required … The pipeline lays down the foundation required to drive predictive candidate selection in high concentration mAb development.”</blockquote>
+            <div class="kv">
+              <div><b>R² &gt; 0.95</b><span>from a single feature: molecular twist</span></div>
+              <div><b>8</b><span>marketed antibodies simulated</span></div>
+              <div><b>150 mg/mL</b><span>viscosity predicted at this concentration</span></div>
+            </div>
+            <p style="margin-top:1.2em"><a class="link" href="https://discovery.ucl.ac.uk/id/eprint/10229264/" target="_blank" rel="noopener">Thesis record on UCL Discovery ↗</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="in row">
     <div class="label"><i></i>Experience</div>
     <div>
       <h2>Where I’ve been <em>working</em></h2>
+      <figure class="gfx" style="margin:0 0 2.2em">
+        <div id="tl" aria-label="Timeline: science from 2015 to 2026 and Moody’s from 2019 to now, running side by side during the EngD"></div>
+        <figcaption class="gcap">Research and industry, run in parallel through the EngD.</figcaption>
+      </figure>
 
       <div class="job">
         <h3>Associate Product Manager, Banking Technology Solutions<span class="now">Now</span></h3>
@@ -239,8 +343,7 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
         <ul>
           <li>Manage the Banking Common Data Dictionary, the shared standard behind 14 Moody’s products (3,812 attributes across 178 categories).</li>
           <li>Designed an internal LLM-enabled agent that replaced manual data mapping, cutting the time to map 50 attributes from up to 4 weeks to as little as 3 hours, and new attribute requests to 2 hours.</li>
-          <li>Rebuilding the agent as a Claude skill, so contributors can map attributes in a tool they already use, in line with leadership’s push for AI adoption.</li>
-          <li>Lead the design of an LLM-powered reporting feature for Banking Data Management, sold as an add-on that lets clients’ C-suite executives generate their own reports. I write the SQL behind the metric views the LLM draws on.</li>
+          <li>Rebuilt the agent as a Claude skill, now in testing ahead of roll-out, so contributors can map attributes in a tool they already use, in line with leadership’s push for AI adoption.</li>
           <li>Lead governance of client-submitted impairment data for 80 North American clients, turning data standards into validation and quality checks. Run weekly governance meetings to review attribute requests.</li>
         </ul>
       </div>
@@ -271,7 +374,7 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
         <span class="when">2021 – 2026</span>
         <span class="org">Dalby Lab Group, University College London · sponsored by Sanofi</span>
         <ul>
-          <li>Designed and ran analysis pipelines for long-timescale (250–300 ns) molecular dynamics simulations of 8 monoclonal antibodies, to predict high-concentration viscosity ahead of formulation.</li>
+          <li>Designed and ran analysis pipelines for long-timescale (170–320 ns) molecular dynamics simulations of 8 monoclonal antibodies, to predict high-concentration viscosity ahead of formulation.</li>
           <li>Ran experiments on site at Kymab (now Sanofi) in Cambridge, measuring viscosity (mVROC), thermal stability (Uncle) and aggregation (SEC).</li>
           <li>Engineered features capturing conformational dynamics and benchmarked probabilistic and neural models under small-sample, high-noise conditions.</li>
           <li>Challenged model assumptions, identified overfitting risks, reached independent conclusions on which models were fit for use, and presented findings to Sanofi scientists.</li>
@@ -307,8 +410,11 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
     <div>
       <h2>EngD, Biochemical <em>Engineering</em></h2>
       <p class="meta">University College London · 2021 – 2026 · EPSRC fully funded, sponsored by Sanofi S.A.</p>
+      <div class="thwrap"><div>
       <p class="thesis"><a class="tl" href="https://discovery.ucl.ac.uk/id/eprint/10229264/" target="_blank" rel="noopener">Machine learning for predicting high-concentration antibody viscosity</a></p>
       <p class="meta"><a class="link" href="https://discovery.ucl.ac.uk/id/eprint/10229264/" target="_blank" rel="noopener">Thesis record on UCL Discovery ↗</a> &nbsp;·&nbsp; full text under embargo · publication in preparation</p>
+      </div>
+      <svg id="traj" viewBox="0 0 220 200" aria-hidden="true"></svg></div>
       <div class="edu2">
         <h3 style="font-size:30px;margin-bottom:.3em">MEng Engineering, <em>First Class Honours</em></h3>
         <p class="meta">Biochemical with Bioprocess Management · Minor in Civil and Environmental Engineering · University College London · 2015 – 2019</p>
@@ -342,7 +448,7 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
     <div class="label"><i></i>Notes</div>
     <div>
       <h2>Thinking <em>out loud</em></h2>
-      <p class="meta" style="font-size:17px">A scratchpad for half-formed ideas, things I’m learning, and questions I can’t stop thinking about.</p>
+      <p class="meta" style="font-size:17px">Ideas, things I’m learning, and work in progress.</p>
       {% if site.posts.size > 0 %}
       <ul class="notes">
         {% for post in site.posts limit:4 %}
@@ -363,20 +469,32 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
     <div>
       <h2>Heavy lifting, <em>fine lines</em></h2>
       <div class="off">
-        <div><h3>Powerlifting</h3><p>UCL Powerlifting Team and 2026 UCL Varsity competitor.</p><p style="margin-top:.7em"><a class="link" href="https://www.openpowerlifting.org/u/taniamahmood" target="_blank" rel="noopener">My meet results on OpenPowerlifting ↗</a></p></div>
+        <div><svg class="bar" viewBox="0 0 150 44" aria-hidden="true"><path d="M4 22H146" stroke="#f2efe9" stroke-opacity=".7" stroke-width="2"/><rect x="18" y="6" width="9" height="32" fill="var(--hot)"/><rect x="29" y="11" width="6" height="22" fill="none" stroke="#f2efe9" stroke-opacity=".7"/><rect x="123" y="6" width="9" height="32" fill="var(--hot)"/><rect x="115" y="11" width="6" height="22" fill="none" stroke="#f2efe9" stroke-opacity=".7"/><path d="M40 18v8M110 18v8" stroke="#f2efe9" stroke-opacity=".7" stroke-width="2"/></svg><h3>Powerlifting</h3><p>UCL Powerlifting Team and 2026 UCL Varsity competitor.</p><p style="margin-top:.7em"><a class="link" href="https://www.openpowerlifting.org/u/taniamahmood" target="_blank" rel="noopener">My meet results on OpenPowerlifting ↗</a></p></div>
         <div><h3>Mentoring</h3><p>Moody’s Foundation Mentor in 2019, 2025 and 2026.</p></div>
         <div><h3>Henna</h3><p>Intricate patterns, drawn freehand.</p></div>
         <div><h3>Gardening &amp; cooking</h3><p>Patience, and a bit of experimentation.</p></div>
-        <div><h3>Podcasts</h3><p>Long-form conversations, especially the Dwarkesh Podcast. I’ve also tried making my own.</p><p style="margin-top:.7em"><a class="link" href="https://open.spotify.com/show/1vvZkbBt0cGUuf0w2jfKnM" target="_blank" rel="noopener">The T-Void on Spotify ↗</a></p></div>
+        <div><h3>Podcasts</h3><p>Mostly the Dwarkesh Podcast. I’ve also tried making my own.</p><p style="margin-top:.7em"><a class="link" href="https://open.spotify.com/show/1vvZkbBt0cGUuf0w2jfKnM" target="_blank" rel="noopener">The T-Void on Spotify ↗</a></p></div>
       </div>
     </div>
   </div>
 </section>
 
+<div class="hdiv" aria-hidden="true">
+  <svg class="henna" viewBox="0 0 420 60">
+    <path d="M210 14c10 0 16 8 16 16s-6 16-16 16-16-8-16-16 6-16 16-16z"/>
+    <circle cx="210" cy="30" r="6"/><circle class="dot" fill="#ff4d2e" stroke="none" cx="210" cy="30" r="2"/>
+    <path d="M210 8c4-4 4-6 0-8-4 2-4 4 0 8zM210 52c4 4 4 6 0 8-4-2-4-4 0-8z"/>
+    <g id="hs" fill="none" stroke="#ff4d2e" stroke-width="1.3" stroke-linecap="round"><path d="M232 30c14-14 30-14 38 0s24 14 38 0"/><path d="M270 30c-6-10 2-18 10-14s4 14-4 12"/><path d="M308 30c10-12 26-12 34 0"/><path d="M342 30c6 6 14 6 18 0s10-6 14 0"/><path d="M374 30h30"/>
+      <circle class="dot" fill="#ff4d2e" stroke="none" cx="250" cy="22" r="1.6"/><circle class="dot" fill="#ff4d2e" stroke="none" cx="290" cy="38" r="1.6"/><circle class="dot" fill="#ff4d2e" stroke="none" cx="326" cy="22" r="1.6"/><circle class="dot" fill="#ff4d2e" stroke="none" cx="360" cy="34" r="1.4"/><circle class="dot" fill="#ff4d2e" stroke="none" cx="410" cy="30" r="2"/>
+      <path d="M244 40c4 4 10 4 12 0M318 40c4 4 10 4 12 0"/></g>
+    <use href="#hs" transform="translate(420 0) scale(-1 1)"/>
+  </svg>
+</div>
+
 <section class="contact" id="contact">
   <div class="in">
     <h2>Let’s <em>talk.</em></h2>
-    <p class="meta" style="font-size:18px;margin-bottom:2em">AI products, data, or the space where science meets product. Find me on LinkedIn.</p>
+    <p class="meta" style="font-size:18px;margin-bottom:2em">The best way to reach me is on LinkedIn.</p>
     <div class="cta"><a class="btn" href="https://www.linkedin.com/in/tania-mahmood" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
     <a class="link" href="Tania_Mahmood_CV.pdf" download>Download CV (PDF)</a></div>
   </div>
@@ -404,6 +522,71 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
     out.push(`<g class="r" style="animation-delay:${(k*.045+.1).toFixed(2)}s"><path d="${d} Z" fill="#0c0c0e"/><path d="${d}" fill="${hot?'rgba(255,77,46,.14)':'none'}" stroke="${hot?'#ff4d2e':'#f2efe9'}" stroke-opacity="${hot?1:(.35+.5*t).toFixed(2)}" stroke-width="${hot?2.2:1.1}" stroke-linejoin="round"/></g>`);
   }
   g.innerHTML=out.join('');
+}
+
+{
+  /* section lines */
+  const secs=document.querySelectorAll('section');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});secs.forEach(x=>io.observe(x))}
+  else secs.forEach(x=>x.classList.add('on'));
+
+  /* constellation */
+  const web=document.getElementById('web');
+  if(web){const cx=320,cy=125,o=[];
+    for(let i=0;i<14;i++){const a=-Math.PI/2+i*2*Math.PI/14+(i%2?.08:-.05),r=(i%3===0?108:i%3===1?92:100),rx=r*2.6;
+      const x=cx+Math.cos(a)*rx*.9,y=cy+Math.sin(a)*r;
+      o.push(`<path class="ln" d="M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}"/><path class="pl" d="M${x.toFixed(1)} ${y.toFixed(1)}L${cx} ${cy}" style="animation-delay:${(i*.26).toFixed(2)}s"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#0c0c0e" stroke="#f2efe9" stroke-opacity=".8"/>`)}
+    o.push(`<circle cx="${cx}" cy="${cy}" r="30" fill="#0c0c0e" stroke="#ff4d2e" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="5" fill="#ff4d2e"/>`);
+    web.innerHTML=o.join('')}
+
+  /* career timeline */
+  const tl=document.getElementById('tl');
+  if(tl){
+    const S=[[2015,'MEng begins','2015 · Started MEng Engineering (Biochemical with Bioprocess Management) at UCL'],[2017,'UCL research','2017 · Undergraduate Researcher, UCL: designed an Arduino temperature control system'],[2018,'MedImmune','2018 · Summer Research Intern, Upstream Process Design, MedImmune (AstraZeneca Group)'],[2019,'First Class','2019 · Graduated MEng with First Class Honours, minor in Civil and Environmental Engineering'],[2021,'EngD begins','2021 · Started EngD at the Dalby Lab, UCL, sponsored by Sanofi'],[2026,'EngD awarded','2026 · EngD in Biochemical Engineering awarded']];
+    const M=[[2019,'Graduate Analyst','2019 · Joined Moody’s as a Graduate Analyst, Lending and Banking'],[2022,'Product Analyst','2022 · Associate Product Analyst: took Relationship Pricing Analyzer to market'],[2024,'Product Manager','2024 · Associate Product Manager, Banking Technology Solutions']];
+    const draw=()=>{
+      const W=tl.clientWidth,H=tl.clientHeight,narrow=W<560,L=narrow?8:84,R=W-14,y0=2015,y1=2026.9;
+      const X=y=>L+(y-y0)/(y1-y0)*(R-L);
+      const ys=H*.36,ym=H*.66,mid=(ys+ym)/2,w0=2021,w1=2025.6;
+      const val=(y,base,sign)=>{if(y>w0&&y<w1){const t=(y-w0)/(w1-w0);return base+(mid-base)*Math.sin(Math.PI*t)*.75+sign*7*Math.sin(t*Math.PI*6)*Math.sin(Math.PI*t)}return base};
+      const line=(base,other,from,sign)=>{let d='';for(let y=from;y<=y1+1e-6;y+=.05){d+=(d?'L':'M')+X(y).toFixed(1)+' '+val(y,base,sign).toFixed(1)}return d};
+      const o=[];
+      for(let y=2015;y<=2026;y++){if(narrow&&y%2)continue;o.push(`<text class="yr" x="${X(y)}" y="${H-4}" text-anchor="middle">${y}</text>`)}
+      o.push(`<rect x="${X(w0)}" y="${ys-18}" width="${X(w1)-X(w0)}" height="${ym-ys+36}" fill="#ff4d2e" opacity=".05"/>`);
+      o.push(`<path d="${line(ys,ym,2015,1)}" fill="none" stroke="#f2efe9" stroke-opacity=".75" stroke-width="1.5"/>`);
+      o.push(`<path d="${line(ym,ys,2019,-1)}" fill="none" stroke="#ff4d2e" stroke-width="1.8"/>`);
+      if(!narrow){o.push(`<text class="sn" x="0" y="${ys+5}">Science</text><text class="sn" x="0" y="${ym+5}" style="fill:#ff4d2e">Moody’s</text>`)}
+      else{o.push(`<text class="sn" x="${X(2015)}" y="${ys-14}">Science</text><text class="sn" x="${X(2019.2)}" y="${ym+26}" style="fill:#ff4d2e">Moody’s</text>`)}
+      const dot=(y,v,c,tip)=>o.push(`<g class="pt" tabindex="0" data-tip="${tip}" data-x="${X(y)}" data-y="${v}"><circle cx="${X(y)}" cy="${v}" r="12" fill="transparent"/><circle class="pd" cx="${X(y)}" cy="${v}" r="4" fill="#0c0c0e" stroke="${c}" stroke-width="1.5"/></g>`);
+      S.forEach(([y,t,tip],i)=>{const v=(y>w0&&y<w1)?null:ys;if(v===null)return;dot(y,v,'#f2efe9',tip);
+        if(!narrow){const up=i%2===0;o.push(`<text x="${X(y)}" y="${up?ys-14:ys-30}" text-anchor="${y===2026?'end':'middle'}">${t}</text>`)}});
+      M.forEach(([y,t,tip],i)=>{const v=val(y,ym,-1);dot(y,v,'#ff4d2e',tip);if(!narrow)o.push(`<text x="${X(y)}" y="${ym+30}" text-anchor="middle">${t}</text>`)});
+      o.push(`<g class="pt" tabindex="0" data-tip="Now · full-time at Moody’s Analytics" data-x="${X(2026.6)}" data-y="${ym}"><circle cx="${X(2026.6)}" cy="${ym}" r="12" fill="transparent"/><circle cx="${X(2026.6)}" cy="${ym}" r="4" fill="#ff4d2e"/></g>`);
+      tl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${o.join('')}</svg>`;
+    };
+    const tro=new ResizeObserver(draw);tro.observe(tl);
+    const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');tl.parentNode.appendChild(tip);
+    const show=g=>{tip.textContent=g.dataset.tip;tip.style.display='block';const x=+g.dataset.x,y=+g.dataset.y,W=tl.clientWidth,w=tip.offsetWidth;
+      tip.style.left=Math.max(0,Math.min(W-w,x-w/2))+'px';tip.style.top=(y-tip.offsetHeight-14)+'px';g.classList.add('act')};
+    const hide=()=>{tip.style.display='none';tl.querySelectorAll('.pt.act').forEach(g=>g.classList.remove('act'))};
+    tl.addEventListener('mouseover',e=>{const g=e.target.closest('.pt');if(g)show(g)});
+    tl.addEventListener('mouseout',e=>{if(e.target.closest('.pt'))hide()});
+    tl.addEventListener('focusin',e=>{const g=e.target.closest('.pt');if(g)show(g)});
+    tl.addEventListener('focusout',hide);
+    tl.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)show(g);else hide()});
+  }
+
+  /* molecular trajectory */
+  const tj=document.getElementById('traj');
+  if(tj){let sd=29;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    let x=24,y=34,vx=2,vy=1,pts=[[x,y]];const tx=150,ty=128;
+    for(let i=0;i<520;i++){const k=Math.max(0,(i-220)/300);
+      vx+=(r()-.5)*2.2;vy+=(r()-.5)*2.2;
+      if(x<12)vx+=.6;if(x>208)vx-=.6;if(y<12)vy+=.6;if(y>170)vy-=.6;
+      vx+=(tx-x)*.012*k;vy+=(ty-y)*.012*k;
+      const damp=.95-.3*k;vx*=damp;vy*=damp;x+=vx;y+=vy;pts.push([x,y])}
+    const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+    tj.innerHTML=`<circle cx="${tx}" cy="${ty}" r="26" fill="#ff4d2e" opacity=".1"/><path class="path" d="${d}" fill="none" stroke="#f2efe9" stroke-opacity=".75" stroke-width="1" stroke-linejoin="round"/><circle cx="24" cy="34" r="3" fill="#f2efe9"/><circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="4" fill="#ff4d2e"/><text x="0" y="196" style="font:italic 15px 'Instrument Serif',serif;fill:#8b8b93">a trajectory, settling</text>`}
 }
 </script>
 </body>
