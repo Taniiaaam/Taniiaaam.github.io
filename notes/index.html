@@ -8,17 +8,20 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes · Tania Mahmood</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0c0c0e">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="in">
   <a class="me" href="{{ '/' | relative_url }}">Dr Tania Mahmood</a>
   <ul><li><a href="{{ '/' | relative_url }}">Home</a></li><li><a href="https://www.linkedin.com/in/tania-mahmood" target="_blank" rel="noopener">LinkedIn</a></li></ul>
 </div></nav>
-<section style="border:0">
+<main id="main"><section style="border:0">
   <div class="in">
     <h2 style="font-size:clamp(48px,8vw,104px)">Notes, <em>thinking out loud</em></h2>
     <p class="meta" style="font-size:17px">Ideas, things I’m learning, and work in progress.</p>
@@ -32,7 +35,7 @@ layout: null
     <p class="empty">First notes coming soon.</p>
     {% endif %}
   </div>
-</section>
+</section></main>
 <footer><div class="in"><span>© {{ 'now' | date: "%Y" }} Dr Tania Mahmood</span><span>London</span></div></footer>
 <script data-goatcounter="https://taniiaaam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

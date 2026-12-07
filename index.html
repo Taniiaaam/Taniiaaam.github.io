@@ -17,10 +17,20 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr Tania Mahmood</title>
 <meta name="description" content="Dr Tania Mahmood: AI product manager at Moody’s Analytics with an EngD in Biochemical Engineering from UCL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:image:alt" content="Dr Tania Mahmood, AI product manager and biochemical engineer">
 <style>
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter-tight-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter-tight-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* VOICE: confident, spare, a little seductive; nothing wasted
    IDEA: an editorial portrait spread; data as a stacked ridgeline, one distribution singled out
    PICTURE: hairline ridgeline plot of shifting distributions, one ridge in vermilion
@@ -29,19 +39,17 @@ layout: null
 :root{color-scheme:dark;--bg:#0c0c0e;--ink:#f2efe9;--mut:#8b8b93;--line:#25252b;--hot:#ff4d2e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:500;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+nav ul a:focus-visible,.notes a:focus-visible,.thesis .tl:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 ::selection{background:var(--hot);color:#000}
 .in{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
 em{font-style:italic}
 p{margin:0 0 1em;max-width:64ch}
 
-.wip{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:var(--mut);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line);background:#0f0f12}
-.wip b{color:var(--hot);font-weight:500}
-.wip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-right:8px;vertical-align:1px;animation:wipb 1.6s ease-in-out infinite}
-@keyframes wipb{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.wip i{animation:none}}
 nav{position:sticky;top:0;z-index:5;background:rgba(12,12,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;justify-content:space-between;align-items:center;height:60px}
 nav .me{font-family:"Instrument Serif",serif;font-size:21px;text-decoration:none}
@@ -104,9 +112,9 @@ h2{font-size:clamp(38px,5vw,64px);letter-spacing:-.015em;margin-bottom:.55em}
 .edu2{margin-top:2.4em;padding-top:2em;border-top:1px solid var(--line)}
 .meta{color:var(--mut);font-size:15px}
 
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
 .skills h3{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:15px;margin-bottom:.8em}
-.skills p{color:var(--mut);margin:0;line-height:1.9}
+.skills p{color:var(--mut);margin:0;line-height:1.8}
 
 .off{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .off div{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
@@ -123,20 +131,40 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
 
 @media (max-width:860px){
   .row{grid-template-columns:1fr}.label{padding-top:0}
-  .skills{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(2){border-right:0}.facts div:nth-child(3){padding-left:0}
   .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
 @media (max-width:640px){
-  nav ul{display:none}
+  nav .in{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0}
+  nav ul{width:100%;overflow-x:auto;gap:22px;padding:8px 0 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  nav ul::-webkit-scrollbar{display:none}
+  nav ul li{flex:none}
+  html{scroll-padding-top:100px}
   .hero .in{grid-template-columns:1fr}
   .fig{max-width:300px;aspect-ratio:1/.8}
   .duo,.off{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
   .duo div+div,.off div:nth-child(even){padding-left:0;border-left:0}
   .job{grid-template-columns:1fr}.job .when{grid-column:1;grid-row:auto}
 }
-@media print{nav,.btn,.fig,.cta{display:none}body{background:#fff;color:#000}}
+@media print{
+  @page{margin:16mm}
+  :root{color-scheme:light}html,body{background:#fff!important}
+  nav,.skip,.btn,.fig,.cta,.gfx,.md,.cap,#notes,#contact,section::before{display:none!important}
+  *{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+  body{font-size:11pt;line-height:1.45}
+  .hero,section{padding:14pt 0!important;border-color:#bbb!important}
+  .hero .in,.row{display:block}
+  .hero h1{font-size:44pt}.contact h2,h2{font-size:24pt}
+  .label{font-weight:600;margin-bottom:6pt}
+  .facts,.job,.case,.duo,.off,.kv div,.notes li,.duo li{border-color:#ccc!important}
+  .job,.case,.facts div{break-inside:avoid}
+  .job li::before{background:#000!important}
+  .thesis::before,.thesis::after,.case .big,.kv b,.now,.hero h1 em{color:#000!important}
+  a.link,.thesis .tl{text-decoration:underline}
+}
 
 /* notes */
 .notes{list-style:none;margin:1.6em 0 0;padding:0;border-top:1px solid var(--line)}
@@ -170,6 +198,7 @@ section{position:relative}
 section::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--hot);transition:width 1.4s cubic-bezier(.6,0,.2,1)}
 section.on::before{width:100%}
 .gfx{margin:1.8em 0 .4em;position:relative}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gcap{font-family:"Instrument Serif",serif;font-style:italic;color:var(--mut);font-size:16px;margin:.4em 0 0}
 #web{width:100%;max-width:640px;height:auto;display:block}
 #web .ln{stroke:#f2efe9;stroke-opacity:.18;stroke-width:1}
@@ -181,7 +210,7 @@ section.on::before{width:100%}
 #tl .pt{cursor:pointer;outline:none}
 #tl .pt.act .pd,#tl .pt:focus-visible .pd{r:6;stroke-width:2}
 #tl text{font:400 12px "Inter Tight",sans-serif;fill:var(--mut)}
-#tl .yr{font-size:11px;fill:#5d5d65}
+#tl .yr{font-size:12px;fill:#8b8b93}
 #tl .sn{font:italic 17px "Instrument Serif",serif;fill:var(--ink)}
 .thwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:center;margin-bottom:40px}
 .md{position:relative;margin:0;aspect-ratio:1/1;width:100%;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(255,77,46,.07),transparent 60%),linear-gradient(rgba(242,239,233,.035) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(242,239,233,.035) 1px,transparent 1px) 0 0/20px 20px}
@@ -217,6 +246,7 @@ section.on::before{width:100%}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav aria-label="Main">
   <div class="in">
@@ -226,14 +256,14 @@ section.on::before{width:100%}
       <li><a href="#selected">Selected work</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#notes">Notes</a></li>
+      {% if site.posts.size > 0 %}<li><a href="#notes">Notes</a></li>{% endif %}
       <li><a href="#beyond">Off the clock</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
-<div class="wip" role="note"><i></i><b>Under construction.</b> This site is still being built, so some parts are unfinished.</div>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="in">
     <div>
@@ -356,7 +386,8 @@ section.on::before{width:100%}
     <div>
       <h2>Where I’ve been <em>working</em></h2>
       <figure class="gfx" style="margin:0 0 2.2em">
-        <div id="tl" aria-label="Timeline: science from 2015 to 2026 and Moody’s from 2019 to now, running side by side during the EngD"></div>
+        <div id="tl"></div>
+        <p class="sr">Timeline: science from 2015 to 2026 and Moody’s from 2019 to now, running side by side during the EngD.</p>
         <figcaption class="gcap">Research and industry, run in parallel through the EngD (Sept 2021 – Aug 2026).</figcaption>
       </figure>
 
@@ -366,9 +397,9 @@ section.on::before{width:100%}
         <span class="org">Moody’s Analytics · part-time alongside the EngD until August 2026, full-time since</span>
         <ul>
           <li>Own the shared data dictionary behind more than ten Moody’s banking products, and run its weekly cross-product governance.</li>
-          <li>Secured funding for, built and launched an LLM agent that cut data mapping from weeks to hours (see <a class="link" href="#selected">Things I’ve built</a>), and, in personal time, rebuilt it as a Claude skill for internal use at Moody’s.</li>
+          <li>Secured funding for, built and launched an LLM agent that cut data mapping from 4 weeks to 3 hours (<a class="link" href="#selected">case study</a>).</li>
           <li>Own a benchmarking dashboard built on pooled industry data, and gate its data pipeline every quarter before engineering processes it.</li>
-          <li>Led the call to retire unused dashboards during a platform migration, saving 4–6 months of effort, and signed off the migration of the rest.</li>
+          <li>Led the call to retire unused dashboards during a platform migration, saving 4–6 months of effort (<a class="link" href="#selected">case study</a>).</li>
         </ul>
       </div>
 
@@ -377,9 +408,7 @@ section.on::before{width:100%}
         <span class="when">2022 – 2024</span>
         <span class="org">Moody’s Analytics · part-time alongside the EngD</span>
         <ul>
-          <li>Took Relationship Pricing Analyzer from proof of concept to market release, owning the roadmap and requirements for a deal-level pricing and profitability model (ROA, ROE, NIM, ECL), and prepared RFP materials and supported client onboarding. It has since become one of the firm’s strategic products.</li>
-          <li>Conceived its market-rate insight, which uses data that Moody’s customers share to show whether a deal’s interest rate is at, above or below market.</li>
-          <li>Built a calculation-transparency export so support, sales and clients could see how each figure was derived.</li>
+          <li>Took Relationship Pricing Analyzer from proof of concept to market release, owning its roadmap and requirements; it is now one of the firm’s strategic products (<a class="link" href="#selected">case study</a>).</li>
           <li>Acted as product liaison on the rebuild of the ZM Financial Systems asset and liability management engine, translating technical progress for senior management and channelling requirements back to engineering.</li>
         </ul>
       </div>
@@ -420,7 +449,7 @@ section.on::before{width:100%}
         <span class="when">2017</span>
         <span class="org">University College London</span>
         <ul>
-          <li>Built and modelled an Arduino-based temperature control system, writing the C++ to run the sensor and stream live results.</li>
+          <li>Designed and modelled an Arduino-based temperature control system, and tested its sensor efficiency experimentally.</li>
         </ul>
       </div>
     </div>
@@ -462,32 +491,31 @@ section.on::before{width:100%}
   <div class="in row">
     <div class="label"><i></i>Toolkit</div>
     <div class="skills">
-      <div><h3>AI &amp; product</h3><p>LLM workflow design<br>Claude, ChatGPT<br>Roadmaps &amp; backlog management<br>Data governance</p></div>
-      <div><h3>Data &amp; modelling</h3><p>Python, scikit-learn<br>SQL, R, MATLAB, C++<br>Molecular dynamics (NAMD, GROMACS, MOE)<br>GitHub, VMD, PyMOL</p></div>
+      <div><h3>Product practice</h3><p>Discovery with clients &amp; experts<br>Roadmaps &amp; prioritisation<br>Requirements &amp; user stories<br>Outcome metrics<br>Stakeholder management<br>Go-to-market, RFPs &amp; onboarding</p></div>
+      <div><h3>AI &amp; data products</h3><p>LLM agents &amp; workflow design<br>Claude, ChatGPT<br>Data standards &amp; governance<br>Backlog management</p></div>
+      <div><h3>Data &amp; modelling</h3><p>Python, scikit-learn<br>SQL, R, MATLAB<br>Molecular dynamics (NAMD, GROMACS, MOE)<br>GitHub, VMD, PyMOL</p></div>
       <div><h3>Lab</h3><p>SEC, HPLC, mVROC, Uncle<br>CHO cell culture<br>Bioreactor operation</p></div>
     </div>
   </div>
 </section>
 
+{% if site.posts.size > 0 %}
 <section id="notes">
   <div class="in row">
     <div class="label"><i></i>Notes</div>
     <div>
       <h2>Thinking <em>out loud</em></h2>
       <p class="meta" style="font-size:17px">Ideas, things I’m learning, and work in progress.</p>
-      {% if site.posts.size > 0 %}
       <ul class="notes">
         {% for post in site.posts limit:4 %}
         <li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time><h3>{{ post.title }}</h3>{% if post.summary %}<p>{{ post.summary }}</p>{% endif %}</a></li>
         {% endfor %}
       </ul>
       {% if site.posts.size > 4 %}<a class="link more" href="{{ '/notes/' | relative_url }}">All notes</a>{% endif %}
-      {% else %}
-      <p class="empty">First notes coming soon.</p>
-      {% endif %}
     </div>
   </div>
 </section>
+{% endif %}
 
 <section id="beyond">
   <div class="in row">
@@ -513,6 +541,7 @@ section.on::before{width:100%}
     <a class="link" href="Tania_Mahmood_CV.pdf" download>Download CV (PDF)</a></div>
   </div>
 </section>
+</main>
 
 <footer><div class="in"><span>© 2026 Dr Tania Mahmood</span><span>London</span></div></footer>
 
@@ -571,12 +600,12 @@ section.on::before{width:100%}
       o.push(`<path d="${line(ym,ys,2019,-1)}" fill="none" stroke="#ff4d2e" stroke-width="1.8"/>`);
       if(!narrow){o.push(`<text class="sn" x="0" y="${ys+5}">Science</text><text class="sn" x="0" y="${ym+5}" style="fill:#ff4d2e">Moody’s</text>`)}
       else{o.push(`<text class="sn" x="${X(2015)}" y="${ys-14}">Science</text><text class="sn" x="${X(2019.2)}" y="${ym+26}" style="fill:#ff4d2e">Moody’s</text>`)}
-      const dot=(y,v,c,tip)=>o.push(`<g class="pt" tabindex="0" data-tip="${tip}" data-x="${X(y)}" data-y="${v}"><circle cx="${X(y)}" cy="${v}" r="12" fill="transparent"/><circle class="pd" cx="${X(y)}" cy="${v}" r="4" fill="#0c0c0e" stroke="${c}" stroke-width="1.5"/></g>`);
+      const dot=(y,v,c,tip)=>o.push(`<g class="pt" tabindex="0" role="img" aria-label="${tip}" data-tip="${tip}" data-x="${X(y)}" data-y="${v}"><circle cx="${X(y)}" cy="${v}" r="12" fill="transparent"/><circle class="pd" cx="${X(y)}" cy="${v}" r="4" fill="#0c0c0e" stroke="${c}" stroke-width="1.5"/></g>`);
       S.forEach(([y,t,tip],i)=>{const v=(y>w0&&y<w1)?null:ys;if(v===null)return;dot(y,v,'#f2efe9',tip);
         if(!narrow){const up=i%2===0;o.push(`<text x="${X(y)}" y="${up?ys-14:ys-30}" text-anchor="${y===2026?'end':'middle'}">${t}</text>`)}});
       M.forEach(([y,t,tip],i)=>{const v=val(y,ym,-1);dot(y,v,'#ff4d2e',tip);if(!narrow&&t)o.push(`<text x="${X(y)+(y>2022&&y<2023?6:y>=2024?-6:0)}" y="${ym+30}" text-anchor="${y>2022&&y<2023?'end':y>=2024?'start':'middle'}">${t}</text>`)});
-      o.push(`<g class="pt" tabindex="0" data-tip="Aug 2026 · Back to full-time at Moody’s Analytics" data-x="${X(2026.6)}" data-y="${ym}"><circle cx="${X(2026.6)}" cy="${ym}" r="12" fill="transparent"/><circle cx="${X(2026.6)}" cy="${ym}" r="4" fill="#ff4d2e"/></g>`);
-      tl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${o.join('')}</svg>`;
+      o.push(`<g class="pt" tabindex="0" role="img" aria-label="Aug 2026 · Back to full-time at Moody’s Analytics" data-tip="Aug 2026 · Back to full-time at Moody’s Analytics" data-x="${X(2026.6)}" data-y="${ym}"><circle cx="${X(2026.6)}" cy="${ym}" r="12" fill="transparent"/><circle cx="${X(2026.6)}" cy="${ym}" r="4" fill="#ff4d2e"/></g>`);
+      tl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Career timeline. Focus each point to read it.">${o.join('')}</svg>`;
     };
     const tro=new ResizeObserver(draw);tro.observe(tl);
     const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');tl.parentNode.appendChild(tip);

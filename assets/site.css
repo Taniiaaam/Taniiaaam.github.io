@@ -3,11 +3,20 @@
    PICTURE: hairline ridgeline plot of shifting distributions, one ridge in vermilion
    COLOUR and TYPE: near-black ground, bone white, one hot vermilion; Instrument Serif display + Inter Tight
    LAYOUT: label column + content column, hairline rules, no cards, generous air */
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter-tight-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter-tight-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{color-scheme:dark;--bg:#0c0c0e;--ink:#f2efe9;--mut:#8b8b93;--line:#25252b;--hot:#ff4d2e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:500;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+nav ul a:focus-visible,.notes a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 ::selection{background:var(--hot);color:#000}
 .in{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
@@ -101,14 +110,14 @@ footer .in{display:flex;justify-content:space-between;padding-top:22px;padding-b
   .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
 @media (max-width:640px){
-  nav ul{display:none}
+  nav ul{gap:18px}
   .hero .in{grid-template-columns:1fr}
   .fig{max-width:300px;aspect-ratio:1/.8}
   .duo,.off{grid-template-columns:1fr}
   .duo div+div,.off div:nth-child(even){padding-left:0;border-left:0}
   .job{grid-template-columns:1fr}.job .when{grid-column:1;grid-row:auto}
 }
-@media print{nav,.btn,.fig,.cta{display:none}body{background:#fff;color:#000}}
+@media print{:root{color-scheme:light}html,body{background:#fff!important}nav,.skip,.btn,.fig,.cta{display:none!important}*{color:#000!important;background:transparent!important}body{font-size:11pt}}
 
 /* notes */
 .notes{list-style:none;margin:1.6em 0 0;padding:0;border-top:1px solid var(--line)}
