@@ -1,0 +1,19 @@
+---
+layout: null
+---
+# Search engines may fetch pages only to read the noindex tag.
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+
+# Link-preview bots, so the LinkedIn and messaging cards show the preview image.
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: WhatsApp
+User-agent: facebookexternalhit
+Allow: /
+
+# Everyone else, including AI and data-scraping crawlers, is asked to stay out.
+User-agent: *
+Disallow: /
