@@ -1,8 +1,0 @@
-title: Dr Tania Mahmood
-description: Product manager at Moody’s Analytics with an EngD in biochemical engineering from UCL.
-permalink: /notes/:year/:month/:title/
-markdown: kramdown
-exclude:
-  - cv-source.html
-  - HOW-TO-ADD-A-NOTE.md
-  - README.md
