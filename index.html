@@ -35,7 +35,7 @@ layout: null
     <li><a href="#work">Selected work</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
-    {% if site.posts.size > 0 %}<li><a href="#notes">Notes</a></li>{% endif %}
+    {% if site.posts.size > 0 %}<li><a href="{{ '/notes/' | relative_url }}">Notes</a></li>{% endif %}
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
