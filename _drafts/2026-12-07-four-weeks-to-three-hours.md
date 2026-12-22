@@ -6,7 +6,7 @@ summary: What building an LLM agent for data mapping taught me about scoping AI 
 
 <!-- DRAFT written for you by Claude from the facts on your site. Rewrite it in your own words, check every detail, and remove anything Moody's wouldn't want public before you publish. To publish: move this file from _drafts/ to _posts/. -->
 
-At Moody's, more than ten banking products sit on one shared data dictionary, thousands of attributes deep. Every time a contributor brought new data, someone had to map it to that dictionary by hand. Fifty attributes could take up to four weeks.
+At Moody's, 14 banking products sit on one shared data dictionary, thousands of attributes deep. Every time a contributor brought new data, someone had to map it to that dictionary by hand. Fifty attributes could take up to four weeks.
 
 ## The problem was never the model
 

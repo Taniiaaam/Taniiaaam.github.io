@@ -1,10 +1,10 @@
 ---
 layout: null
 ---
-# Search engines may fetch pages only to read the noindex tag; the PDF CV is off limits.
+# Search engines may fetch pages only to read the noindex tag.
 User-agent: Googlebot
 User-agent: Bingbot
-Disallow: /Tania_Mahmood_CV.pdf
+Allow: /
 
 # Link-preview bots, so the LinkedIn and messaging cards show the preview image.
 User-agent: LinkedInBot
@@ -13,7 +13,6 @@ User-agent: Slackbot
 User-agent: WhatsApp
 User-agent: facebookexternalhit
 Allow: /
-Disallow: /Tania_Mahmood_CV.pdf
 
 # Everyone else, including AI and data-scraping crawlers, is asked to stay out.
 User-agent: *

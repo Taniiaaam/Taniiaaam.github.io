@@ -3,31 +3,31 @@ layout: null
 permalink: /404.html
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · Tania Mahmood</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<title>Page not found, Tania Mahmood</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/assets/fonts/gelasio-roman.woff" as="font" type="font/woff" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<meta name="theme-color" content="#0c0c0e">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
-<nav aria-label="Main"><div class="in">
-  <a class="me" href="{{ '/' | relative_url }}">Dr Tania Mahmood</a>
-</div></nav>
-<main id="main">
-<section style="border:0;min-height:60vh">
-  <div class="in">
-    <p class="meta">404</p>
-    <h2 style="font-size:clamp(48px,8vw,104px)">This page has <em style="color:var(--hot)">drifted off.</em></h2>
-    <p class="meta" style="font-size:18px">The link may be old, or the page may have moved.</p>
-    <p style="margin-top:2em"><a class="btn" href="{{ '/' | relative_url }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--hot);color:#0c0c0e;font-weight:500;text-decoration:none">Back to the homepage</a></p>
-  </div>
-</section>
+<div class="wrap">
+<nav class="top" aria-label="Main">
+  <a class="me" href="{{ '/' | relative_url }}">Tania Mahmood</a>
+  <ul></ul>
+</nav>
+<main id="main" class="post">
+  <h1>Page not found</h1>
+  <p class="affil">This link may be out of date, or the page may have moved.</p>
+  <p style="margin-top:1.6em"><a href="{{ '/' | relative_url }}">Go to the homepage</a></p>
 </main>
-<footer><div class="in"><span>© {{ 'now' | date: "%Y" }} Dr Tania Mahmood</span><span>London</span></div></footer>
+<footer><span>© {{ 'now' | date: "%Y" }} Tania Mahmood</span><span>London</span></footer>
+</div>
 </body>
 </html>
